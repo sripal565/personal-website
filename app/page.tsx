@@ -76,13 +76,18 @@ const skills = [
 
 function Section({
   label,
-  children
+  children,
+  delay = "0ms"
 }: {
   label: string;
   children: React.ReactNode;
+  delay?: string;
 }) {
   return (
-    <section className="border-t border-neutral-200 py-10 sm:grid sm:grid-cols-[9rem_1fr] sm:gap-10 sm:py-12">
+    <section
+      className="section-enter border-t border-neutral-200 py-10 sm:grid sm:grid-cols-[9rem_1fr] sm:gap-10 sm:py-12"
+      style={{ animationDelay: delay }}
+    >
       <h2 className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-neutral-500 sm:mb-0">
         {label}
       </h2>
@@ -93,7 +98,7 @@ function Section({
 
 function ExperienceItem({ company, role, meta, description }: Experience) {
   return (
-    <article className="grid gap-3 py-6 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-8">
+    <article className="quiet-row grid gap-3 py-6 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-8">
       <div>
         <h3 className="font-medium text-neutral-950">{company}</h3>
         <p className="mt-1 text-sm leading-6 text-neutral-500">{role}</p>
@@ -108,7 +113,7 @@ function ExperienceItem({ company, role, meta, description }: Experience) {
 
 function ProjectItem({ name, description }: Project) {
   return (
-    <article className="py-5 first:pt-0 last:pb-0">
+    <article className="quiet-row py-5 first:pt-0 last:pb-0">
       <h3 className="font-medium text-neutral-950">{name}</h3>
       <p className="mt-3 leading-7 text-neutral-700">{description}</p>
     </article>
@@ -117,10 +122,7 @@ function ProjectItem({ name, description }: Project) {
 
 function TextLink({ label, href }: LinkItem) {
   return (
-    <a
-      href={href}
-      className="text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition hover:decoration-neutral-950"
-    >
+    <a href={href} className="text-link text-neutral-950">
       {label}
     </a>
   );
@@ -130,12 +132,13 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white px-5 py-10 text-neutral-950 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-3xl">
-        <header className="pb-16 sm:pb-20">
+        <header className="intro-enter pb-16 sm:pb-20">
           <p className="text-xl font-medium tracking-tight text-neutral-950">
             Srikar Palani
           </p>
-          <p className="mt-1 text-sm lowercase tracking-wide text-neutral-500">
+          <p className="mt-1 flex items-center gap-3 text-sm lowercase tracking-wide text-neutral-500">
             software engineer
+            <span aria-hidden="true" className="name-rule" />
           </p>
 
           <p className="mt-12 max-w-2xl text-[1.35rem] leading-9 tracking-[-0.01em] text-neutral-900 sm:text-2xl sm:leading-10">
@@ -156,7 +159,7 @@ export default function Home() {
           </nav>
         </header>
 
-        <Section label="Experience">
+        <Section label="Experience" delay="120ms">
           <div className="divide-y divide-neutral-200">
             {experiences.map((experience) => (
               <ExperienceItem key={experience.company} {...experience} />
@@ -164,7 +167,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section label="Projects">
+        <Section label="Projects" delay="220ms">
           <div className="divide-y divide-neutral-200">
             {projects.map((project) => (
               <ProjectItem key={project.name} {...project} />
@@ -172,7 +175,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section label="Skills">
+        <Section label="Skills" delay="320ms">
           <p className="leading-7 text-neutral-700">{skills.join(", ")}</p>
         </Section>
 
