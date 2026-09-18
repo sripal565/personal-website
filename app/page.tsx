@@ -25,53 +25,56 @@ const experiences: Experience[] = [
   {
     company: "Meta",
     role: "Software Engineering Intern",
-    meta: "RecSys Inference Serving · Menlo Park · 2026",
+    meta: "ML Inference Platform Efficiency · Menlo Park, CA · June–August 2026",
     description:
-      "Built deterministic tooling for SEV hypothesis validation across ML inference serving infrastructure. The tool turns declarative JSON specs into reproducible analysis pipelines over production telemetry, replacing non-deterministic agentic workflows."
+      "Built a production ML inference reliability platform across tens of thousands of serving jobs, reducing investigations from days or weeks to approximately 30 minutes. Architected a deterministic execution engine for AI-generated studies with schema validation, provenance caching, race-safe concurrency, and asynchronous scheduling. Developed LLM-agent workflows with 91% precision and 100% recall on routing evaluation, productionizing 876 runs and approximately 1.47 million classifications in two weeks."
   },
   {
     company: "Amazon Web Services",
     role: "Software Development Intern",
-    meta: "Infrastructure Security · Seattle · 2025",
+    meta: "Infrastructure Security · Seattle, WA · May–August 2025",
     description:
-      "Built and deployed a production platform for network visibility and access control across Amazon's global infrastructure, with Python backend APIs and a React topology visualization interface."
+      "Built and deployed a production infrastructure-security platform managing millions of network devices across Amazon's global infrastructure. Designed serverless Python APIs with AWS Lambda, API Gateway, and Neptune to automate ACL validation, access-path verification, and role-based authorization."
   },
   {
     company: "Infocrunch",
     role: "Software Development Intern",
-    meta: "Remote · 2024",
+    meta: "Remote · June–August 2024",
     description:
-      "Built Flutter, React, and FastAPI tools supporting workforce management across 3,500+ rural banks."
+      "Built production Flutter and React applications and a FastAPI/PostgreSQL data pipeline supporting workforce management across 3,500+ rural banks, including attendance, transaction, account, and payout tracking."
   }
 ];
 
 const projects: Project[] = [
   {
-    name: "UNIX-like RISC-V Operating System",
+    name: "GPT-2 Language Model from Scratch (PyTorch)",
     description:
-      "Implemented virtual memory, demand paging, system calls, user/kernel isolation, a custom filesystem, VIRTIO-backed storage, preemptive scheduling, and pipes."
+      "Implementing a decoder-only transformer from first principles, including causal multi-head self-attention and autoregressive generation. Building a training pipeline with tokenization, AdamW, learning-rate scheduling, gradient accumulation, mixed precision, and checkpointing. Developing and benchmarking KV caching and batched decoding to study latency, throughput, and memory tradeoffs."
   },
   {
-    name: "GPU-Accelerated Convolution",
+    name: "High-Performance ML Kernels (CUDA, Tensor Cores)",
     description:
-      "Optimized CUDA convolution kernels with Tensor Cores, shared memory, warp tiling, and fused operations on NVIDIA A40 GPUs."
+      "Implemented CUDA WMMA convolution kernels using TF32 Tensor Cores on NVIDIA A40 GPUs. Fused convolution operations and optimized global-memory access, shared-memory tiling, warp execution, and thread-block decomposition to improve GPU throughput."
+  },
+  {
+    name: "UNIX-like RISC-V Operating System",
+    description:
+      "Built a Unix-like RISC-V operating system with virtual memory, demand paging, system calls, ELF loading, and user/kernel isolation. Developed a block-based filesystem with caching and VIRTIO-backed storage, plus preemptive scheduling, context switching, pipes, and inter-process communication."
   }
 ];
 
 const skills = [
-  "C++",
-  "Python",
-  "C",
-  "Java",
-  "SystemVerilog",
-  "RISC-V Assembly",
-  "TypeScript",
-  "AWS",
-  "CUDA",
-  "React",
-  "Next.js",
-  "FastAPI",
-  "PostgreSQL"
+  { label: "Languages", description: "Python, C++, C, Java" },
+  {
+    label: "ML / Systems",
+    description:
+      "PyTorch, CUDA, Tensor Cores, Pandas, OpenCV, Linux, Parallel Programming, Git"
+  },
+  {
+    label: "Infrastructure",
+    description:
+      "AWS (Lambda, API Gateway, Neptune, CDK, CloudFormation, S3, VPC, IAM), FastAPI, PostgreSQL"
+  }
 ];
 
 function Section({
@@ -142,11 +145,10 @@ export default function Home() {
           </p>
 
           <p className="mt-12 max-w-2xl text-[1.35rem] leading-9 tracking-[-0.01em] text-neutral-900 sm:text-2xl sm:leading-10">
-            I&apos;m studying Computer Engineering at UIUC and building systems
-            across infrastructure, reliability, and ML serving. Recently, I
-            worked on deterministic incident-analysis tooling for Meta&apos;s
-            RecSys inference serving team and production network visibility
-            systems at AWS.
+            I&apos;m studying at the University of Illinois Urbana-Champaign and
+            building systems across machine learning, infrastructure, and
+            reliability. Recently, I built a production ML inference reliability
+            platform at Meta and infrastructure-security systems at AWS.
           </p>
 
           <nav
@@ -175,8 +177,39 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section label="Skills" delay="320ms">
-          <p className="leading-7 text-neutral-700">{skills.join(", ")}</p>
+        <Section label="Education" delay="320ms">
+          <h3 className="font-medium text-neutral-950">
+            University of Illinois Urbana-Champaign
+          </h3>
+          <p className="mt-1 text-sm leading-6 text-neutral-500">
+            Champaign, IL · May 2027
+          </p>
+          <p className="mt-3 leading-7 text-neutral-700">
+            M.S. in Computer Science
+            <br />
+            B.S. in Computer Engineering · GPA: 3.81/4.0
+          </p>
+          <p className="mt-3 leading-7 text-neutral-700">
+            Coursework: Distributed Systems, High Performance
+            Parallel Computing, Applied Machine Learning, Compilers, Parallel Programming, Operating
+            Systems, Networking,  
+          </p>
+          <p className="mt-3 leading-7 text-neutral-700">
+            Honors: James Scholar, Dean&apos;s List
+          </p>
+        </Section>
+
+        <Section label="Skills" delay="420ms">
+          <dl className="space-y-4">
+            {skills.map((skill) => (
+              <div key={skill.label}>
+                <dt className="font-medium text-neutral-950">{skill.label}</dt>
+                <dd className="mt-1 leading-7 text-neutral-700">
+                  {skill.description}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Section>
 
         <footer className="border-t border-neutral-200 py-8 text-sm text-neutral-500">
